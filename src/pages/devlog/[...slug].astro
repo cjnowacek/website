@@ -7,7 +7,8 @@ import { getPosts, formatDate } from '../../lib/devlog.js';
 
 export async function getStaticPaths() {
   // Newest first, so posts[i - 1] is the next newer post and posts[i + 1] the next older.
-  const posts = await getPosts();
+  // Under `astro dev` a draft has a page too, so it can be previewed before it is published.
+  const posts = await getPosts(import.meta.env.DEV);
   return posts.map((post, i) => ({
     params: { slug: post.id },
     props: { post, newer: posts[i - 1] ?? null, older: posts[i + 1] ?? null },

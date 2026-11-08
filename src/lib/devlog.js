@@ -14,9 +14,10 @@ export function pageHref(n) {
   return n === 1 ? '/devlog' : `/devlog/page/${n}/`;
 }
 
-// Published posts, newest first. Drafts (`draft: true`) never build.
-export async function getPosts() {
-  const posts = await getCollection('devlog', (p) => !p.data.draft);
+// Published posts, newest first. Drafts (`draft: true`) never build; with
+// `drafts` (the post pages under `astro dev`) they are there to preview.
+export async function getPosts(drafts = false) {
+  const posts = await getCollection('devlog', (p) => drafts || !p.data.draft);
   return posts.sort((a, b) => b.data.date - a.data.date);
 }
 
