@@ -10,7 +10,7 @@
 # Run from the repo root, with the Blender that can read the file (5.2 here):
 #
 #   "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b \
-#     "C:/Dropbox/2-dev/3d/blender-shore-house/lidar_shore-house46.blend" \
+#     "C:/Dropbox/2-projects/3d/shore-house/lidar_shore_house46.blend" \
 #     --python scripts/export-shore-house.py -- <glb-out-dir> [--no-glb]
 #
 # It writes <glb-out-dir>/<id>.glb (large: 8K textures) and
